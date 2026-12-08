@@ -82,7 +82,8 @@
         
         let offset = 0; // start first
         let done = false;
-        const aura = select.value;
+        const state1 = select.value;
+        const state2 = monthSelect.value;
 
         while (!done && offset < 3000) {
           const url = `https://api.gbif.org/v1/occurrence/search?scientificName=${select.value}&decimalLatitude=59.25,59.40&decimalLongitude=17.75,18.25&hasCoordinate=true&limit=300&offset=${offset}&month=${monthSelect.value}`;
@@ -96,7 +97,7 @@
             "of",
             data.count,
           );
-          if (aura === select.value) {
+          if (state1 === select.value && state2 === monthSelect.value) {
             for (const s of data.results) {
               L.marker([s.decimalLatitude, s.decimalLongitude])
                 .addTo(marker)
