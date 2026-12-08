@@ -8,17 +8,14 @@
     <!-- bricka -->
     <link
       rel="stylesheet"
-      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-    />
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
     <!-- karta -->
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">  </script>
     <!-- kartsakscript -->
     <link
       rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/leaflet.markercluster@2.0.0/dist/MarkerCluster.Default.css"
-    />
+      href="https://cdn.jsdelivr.net/npm/leaflet.markercluster@2.0.0/dist/MarkerCluster.Default.css"/>
        <!-- första är kartan det nedan är cluster saken för att få info att clustra  -->
- 
     <script src="https://cdn.jsdelivr.net/npm/leaflet.markercluster@2.0.0/dist/leaflet.markercluster-global.js"></script>
   </head>
 
@@ -67,9 +64,12 @@
         maxZoom: 19,
         attribution: "&copy; OpenStreetMap contributors",
       }).addTo(map); //lägg till karta
-
+      
       const monthSelect = document.querySelector("#month-select");
- 
+      const logElement = document.querySelector("#log");
+      function log(text) {
+        logElement.innerText = text;
+      }
       //select blir vilket djur
       const select = document.querySelector("#animal-select");
       const marker = new L.MarkerClusterGroup().addTo(map);
@@ -79,12 +79,13 @@
         if (select.value === "") {
           return;
         }
+        
         let offset = 0; // start first
         let done = false;
         const aura = select.value;
 
         while (!done && offset < 3000) {
-          const url = `https://api.gbif.org/v1/occurrence/search?scientificName=${select.value}&decimalLatitude=59.25,59.40&decimalLongitude=17.75,18.25&hasCoordinate=true&limit=300&offset=${offset}&month=${monthSelect}`;
+          const url = `https://api.gbif.org/v1/occurrence/search?scientificName=${select.value}&decimalLatitude=59.25,59.40&decimalLongitude=17.75,18.25&hasCoordinate=true&limit=300&offset=${offset}&month=${monthSelect.value}`;
           const response = await fetch(url);
           const data = await response.json();
           console.log(
