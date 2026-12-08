@@ -35,12 +35,42 @@
     </select>
     <pre id="log"></pre>
 
+     <label for="month-select">Choose a month:</label>
+    <select name="month" id="month-select">
+      <option value="">--Please choose an option--</option>
+      <option value="1">January</option>
+      <option value="2">Feburary</option>
+       <option value="3">March</option>
+      <option value="4">April</option>
+       <option value="5">May</option>
+      <option value="6">June</option>
+       <option value="7">July</option>
+      <option value="8">August</option>
+       <option value="9">September</option>
+      <option value="10">October</option>
+       <option value="11">November</option> 
+      <option value="12">December</option>   
+    </select>
+    <pre id="monad"></pre>
+
+
     <div id="map" style="height: 500px"></div>
     <!-- karta implement -->
 
     <img src="meimas.jpg" alt="Meimas" width="400" />
 
     <script>
+
+        // väljer vilken månad 
+      const write_month = document.querySelector("#monad");
+      function monad(datum) {
+        write_month.innerText = datum;
+      }
+
+      const monthSelect = document.querySelector("#month-select");
+      
+
+
       const map = L.map("map").setView([59.33, 18.07], 12); //karta och osm
       L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
         maxZoom: 19,
@@ -66,7 +96,7 @@
         const aura = select.value;
 
         while (!done && offset < 3000) {
-          const url = `https://api.gbif.org/v1/occurrence/search?scientificName=${select.value}&decimalLatitude=59.25,59.40&decimalLongitude=17.75,18.25&hasCoordinate=true&limit=300&offset=${offset}`;
+          const url = `https://api.gbif.org/v1/occurrence/search?scientificName=${select.value}&decimalLatitude=59.25,59.40&decimalLongitude=17.75,18.25&hasCoordinate=true&limit=300&offset=${offset}&month=${monthSelect}`;
           const response = await fetch(url);
           const data = await response.json();
           console.log(
