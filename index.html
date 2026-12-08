@@ -33,7 +33,7 @@
 
      <label for="month-select">Choose a month:</label>
     <select name="month" id="month-select">
-      <option value="">--Please choose an option--</option>
+      <option value="">All Months</option>
       <option value="1">January</option>
       <option value="2">Feburary</option>
        <option value="3">March</option>
@@ -121,6 +121,9 @@
         } // if there is no animal remove the layers
         marker.clearLayers();
         // why does this not work as intended?
+      });
+      monthSelect.addEventListener("change", () => {
+        marker.clearLayers();
       });
     </script>
   </body>
