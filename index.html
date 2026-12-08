@@ -114,7 +114,6 @@
       select.addEventListener("change", () => {
         //
         marker.clearLayers();
-        log(`Selection: ${select.value}`);
         loadSightings();
         if (select.value === "") {
           return;
