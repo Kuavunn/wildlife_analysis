@@ -61,15 +61,7 @@
 
     <script>
 
-        // väljer vilken månad 
-      const write_month = document.querySelector("#monad");
-      function monad(datum) {
-        write_month.innerText = datum;
-      }
-
-      const monthSelect = document.querySelector("#month-select");
-      
-
+    
 
       const map = L.map("map").setView([59.33, 18.07], 12); //karta och osm
       L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
@@ -77,11 +69,8 @@
         attribution: "&copy; OpenStreetMap contributors",
       }).addTo(map); //lägg till karta
 
-      //tar varje elemtent från queryn och hittar den
-      const logElement = document.querySelector("#log");
-      function log(text) {
-        logElement.innerText = text;
-      }
+      const monthSelect = document.querySelector("#month-select");
+ 
       //select blir vilket djur
       const select = document.querySelector("#animal-select");
       const marker = new L.MarkerClusterGroup().addTo(map);
